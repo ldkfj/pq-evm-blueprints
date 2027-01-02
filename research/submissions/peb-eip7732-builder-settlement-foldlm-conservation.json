@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EIP-7732 multi-step settleBuilderPayment conservation of pending liability, bid coverage, and builder activity",
+  "claim": "Proves on EthLib.Consensus.Builders (0 prior hits) for every Preset, Fork with .glamsterdam <= fork, and arbitrary sequence ps : List UInt64 of pending-payment settlements executed via ps.foldlM (fun st idx => settleBuilderPayment st gloas idx) state = .ok state': (1) pendingBuilderTotal is conserved exactly for every builder index (moving a positive payment from pending payments to queued withdrawals cancels identically, while zero-amount settlements leave totals unchanged); (2) getPendingBalanceToWithdrawForBuilder returns the identical Except result (including overflow errors) for every builder; (3) canBuilderCoverBid returns the identical result for every builder and bidAmount; and (4) isActiveBuilder is preserved identically for every builder.",
+  "novelty": "First formal multi-step EIP-7732 builder-liability conservation law across arbitrary settlement sequences in EthLib.Consensus.Builders (0 hits in evidence/index.json).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818f/EthLib/Consensus/Builders.lean",
+      "relationship": "Defines settleBuilderPayment, owedBy, pendingBuilderTotal, getPendingBalanceToWithdrawForBuilder, canBuilderCoverBid, and isActiveBuilder with no conservation proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/tree/research",
+      "relationship": "Zero overlap with existing PRs targeting EthLib.Consensus.Builders."
+    },
+    {
+      "reference": "https://eips.ethereum.org/EIPS/eip-7732",
+      "relationship": "Specifies builder pending-payment settlement into the builder withdrawal queue."
+    }
+  ],
+  "research_direction": "Multi-step EIP-7732 builder accounting and solvency conservation invariants in EthLib.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818f/EthLib/Consensus/Builders.lean",
+        "title": "EthLib Consensus/Builders.lean",
+        "authors": [
+          "EthLib Contributors"
+        ],
+        "relationship": "Defines EIP-7732 builder settlement and bid-coverage functions.",
+        "priority_evidence": "Pinned EthLib commit ffee2219818f in pq-evm-blueprints Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves a list-level set-sum conservation lemma and inducts over arbitrary foldlM settlement sequences to establish exact liability, overflow, bid-coverage, and activity invariance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/peb-eip7732-builder-settlement-foldlm-conservation.json",
+    "reproduce": "open-agent check research/submissions/peb-eip7732-builder-settlement-foldlm-conservation.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa600DA528315C15596f8ABc5e6B31a09052fE2c9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PebEip7732BuilderSettlementConservation.result for EIP-7732 builder settlements."
+  },
+  "limitations": "Covers successful foldlM sequences of settleBuilderPayment calls for any fork >= .glamsterdam."
+}
